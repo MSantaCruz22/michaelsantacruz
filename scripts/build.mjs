@@ -473,7 +473,10 @@ function renderPage(data, assetHash) {
         ${intro}
         <ul class="socials">${renderSocials(data)}</ul>
         <section id="lessons" class="lessons" aria-labelledby="lessons-heading">
-          <h2 id="lessons-heading">${esc(data.lessons.line)}</h2>
+          <div class="lessons-copy">
+            <h2 id="lessons-heading">${esc(data.lessons.line)}</h2>
+            <p class="lessons-rate">${esc(data.lessons.rate)}</p>
+          </div>
           <a class="pill pill-line" href="#contact" data-reason="${esc(data.lessons.reason)}">${esc(data.contact.label)}${assist}</a>
         </section>
       </section>

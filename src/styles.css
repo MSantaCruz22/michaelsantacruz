@@ -350,6 +350,15 @@ a, button { -webkit-tap-highlight-color: transparent; }
   background: transparent;
 }
 
+.lessons-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 40rem;
+}
+
 .lessons h2 {
   margin: 0;
   font-family: var(--body);
@@ -358,6 +367,13 @@ a, button { -webkit-tap-highlight-color: transparent; }
   letter-spacing: 0;
   text-transform: none;
   color: var(--ink);
+}
+
+.lessons-rate,
+.reason-note {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .pill-line,
@@ -627,7 +643,6 @@ input:-webkit-autofill {
   box-shadow: 0 0 0 1000px #fff inset;
 }
 
-.reason-note { margin: 0; }
 
 .hp {
   position: absolute;

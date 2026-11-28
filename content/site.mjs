@@ -70,9 +70,10 @@ export const site = {
 
   lessons: {
     line: "Hit me up for private lessons",
+    rate: "Private drum lessons: $100 per hour at my Bergen County spot. I also travel: $150 per hour outside Bergen County or 30+ minutes away, flexible by location. Reach out and we'll talk.",
     // Must match a contact.reasons value. The button scrolls to the form and selects it.
     reason: "Private lessons",
-    mention: "This message is about private drum lessons.",
+    mention: "Private drum lessons: $100 per hour at my Bergen County spot. I also travel: $150 per hour outside Bergen County or 30+ minutes away, flexible by location. Reach out and we'll talk.",
     buttonAssist: "about private lessons",
   },
 
