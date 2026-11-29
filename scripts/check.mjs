@@ -22,7 +22,6 @@ function must(condition, message) {
 const exact = {
   tagline: "Drummer \u00b7 Musician \u00b7 Producer \u00b7 Teacher",
   cta: "Contact Me / Let\u2019s Make Art",
-  lessons: "Hit me up for private lessons",
   bandsTitle: "Bands & Studios",
   handle: "@mikeysantacruz",
   instagram: "https://www.instagram.com/mikeysantacruz/",
@@ -43,7 +42,7 @@ const exact = {
 
 must(site.tagline === exact.tagline, "tagline drifted from the requested wording");
 must(site.contact.label === exact.cta, "contact label drifted from the requested wording");
-must(site.lessons.line === exact.lessons, "lessons line drifted from the requested wording");
+must(site.lessons.reason === "Private lessons", "lessons reason drifted");
 must(site.bands.title === exact.bandsTitle, "bands title drifted");
 must(site.instagram.handle === exact.handle, "Instagram handle drifted");
 must(site.instagram.url === exact.instagram, "Instagram URL drifted");
@@ -54,11 +53,11 @@ must(site.gallery.credit === exact.credit, "photo credit drifted");
 
 must(text.includes(exact.tagline), "tagline missing from the page");
 must(text.includes(exact.cta), "contact wording missing from the page");
-must(text.includes(exact.lessons), "lessons line missing from the page");
-must(site.lessons.note === "Reach out and we'll talk.", "lessons note drifted");
+must(!site.lessons.line, "lessons heading copy should be gone");
+must(!site.lessons.note, "lessons note should be gone");
 must(!site.lessons.rate, "lesson rate field should be gone");
-must(!site.lessons.mention, "lesson contact note should not state a rate");
-must(html.includes("Reach out and we"), "discreet lessons line missing");
+must(!site.lessons.mention, "lesson contact note should be empty");
+must(!/Hit me up|Reach out and we/i.test(html), "lessons supporting copy is still on the homepage");
 must(!/\$100|\$150|per hour|per one-hour|Bergen/i.test(html), "lesson price or rate text is still on the homepage");
 must(site.tours.label === "Available for tours", "tours label drifted");
 must(site.tours.bases === "NYC / LA", "tour bases drifted");
@@ -167,7 +166,7 @@ for (const product of shop.products) {
   must(!/href=""/.test(page), `empty href on ${product.slug}`);
 }
 
-const lessonPrice = /\$100|\$150|per hour|per one-hour|Bergen County/i;
+const lessonPrice = /\$100|\$150|per hour|per one-hour|Bergen County|Hit me up|Reach out and we/i;
 function scanBuilt(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const filePath = path.join(dir, entry.name);

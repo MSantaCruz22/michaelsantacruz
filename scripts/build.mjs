@@ -25,8 +25,8 @@ function assertSite(data) {
   if (!reasons.has(data.contact.defaultReason)) {
     throw new Error("contact.defaultReason must match a contact.reasons value");
   }
-  if (!data.contact.label || !data.lessons.line || !data.name) {
-    throw new Error("name, lessons line, and contact label are required");
+  if (!data.contact.label || !data.lessons.reason || !data.name) {
+    throw new Error("name, lessons reason, and contact label are required");
   }
   for (const photo of data.gallery.items) {
     if (!photo.alt || !photo.large || !photo.thumb) {
@@ -472,11 +472,7 @@ function renderPage(data, assetHash) {
         </div>
         ${intro}
         <ul class="socials">${renderSocials(data)}</ul>
-        <section id="lessons" class="lessons" aria-labelledby="lessons-heading">
-          <div class="lessons-copy">
-            <h2 id="lessons-heading">${esc(data.lessons.line)}</h2>
-            ${data.lessons.note ? `<p class="lessons-rate">${esc(data.lessons.note)}</p>` : ""}
-          </div>
+        <section id="lessons" class="lessons" aria-label="Private lessons">
           <a class="pill pill-line" href="#contact" data-reason="${esc(data.lessons.reason)}">${esc(data.contact.label)}${assist}</a>
         </section>
       </section>

@@ -69,8 +69,6 @@ export const site = {
   ],
 
   lessons: {
-    line: "Hit me up for private lessons",
-    note: "Reach out and we'll talk.",
     // Must match a contact.reasons value. The button scrolls to the form and selects it.
     reason: "Private lessons",
     mention: "",
