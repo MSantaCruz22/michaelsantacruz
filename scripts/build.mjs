@@ -475,7 +475,7 @@ function renderPage(data, assetHash) {
         <section id="lessons" class="lessons" aria-labelledby="lessons-heading">
           <div class="lessons-copy">
             <h2 id="lessons-heading">${esc(data.lessons.line)}</h2>
-            <p class="lessons-rate">${esc(data.lessons.rate)}</p>
+            ${data.lessons.note ? `<p class="lessons-rate">${esc(data.lessons.note)}</p>` : ""}
           </div>
           <a class="pill pill-line" href="#contact" data-reason="${esc(data.lessons.reason)}">${esc(data.contact.label)}${assist}</a>
         </section>
@@ -547,7 +547,7 @@ function renderPage(data, assetHash) {
                   ${reasonOptions}
                 </select>
               </label>
-              <p id="reason-note" class="reason-note" hidden>${esc(data.lessons.mention)}</p>
+              ${data.lessons.mention ? `<p id="reason-note" class="reason-note" hidden>${esc(data.lessons.mention)}</p>` : ""}
               <label class="field">
                 <span>${esc(data.contact.fields.message)}</span>
                 <textarea

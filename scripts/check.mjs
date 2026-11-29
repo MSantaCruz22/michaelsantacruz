@@ -55,12 +55,11 @@ must(site.gallery.credit === exact.credit, "photo credit drifted");
 must(text.includes(exact.tagline), "tagline missing from the page");
 must(text.includes(exact.cta), "contact wording missing from the page");
 must(text.includes(exact.lessons), "lessons line missing from the page");
-const lessonRate = "Private drum lessons: $100 per hour at my Bergen County spot. I also travel: $150 per hour outside Bergen County or 30+ minutes away, flexible by location. Reach out and we'll talk.";
-must(site.lessons.rate === lessonRate, "lesson rate drifted");
-must(site.lessons.mention === lessonRate, "lesson contact note drifted");
-must((html.split("Private drum lessons: $100 per hour at my Bergen County spot.").length - 1) === 2, "lesson rate should appear under the lessons line and in the contact note");
-must(html.includes("$150 per hour outside Bergen County or 30+ minutes away"), "travel rate missing");
-must(!html.includes("$100 per one-hour"), "old single rate is still on the page");
+must(site.lessons.note === "Reach out and we'll talk.", "lessons note drifted");
+must(!site.lessons.rate, "lesson rate field should be gone");
+must(!site.lessons.mention, "lesson contact note should not state a rate");
+must(html.includes("Reach out and we"), "discreet lessons line missing");
+must(!/\$100|\$150|per hour|per one-hour|Bergen/i.test(html), "lesson price or rate text is still on the homepage");
 must(site.tours.label === "Available for tours", "tours label drifted");
 must(site.tours.bases === "NYC / LA", "tour bases drifted");
 must(text.includes("Available for tours"), "tours note missing");
@@ -167,6 +166,18 @@ for (const product of shop.products) {
   must(!emoji.test(page), `emoji on ${product.slug} page`);
   must(!/href=""/.test(page), `empty href on ${product.slug}`);
 }
+
+const lessonPrice = /\$100|\$150|per hour|per one-hour|Bergen County/i;
+function scanBuilt(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const filePath = path.join(dir, entry.name);
+    if (entry.isDirectory()) scanBuilt(filePath);
+    else if (entry.name.endsWith(".html")) {
+      must(!lessonPrice.test(fs.readFileSync(filePath, "utf8")), `lesson price text in ${path.relative(root, filePath)}`);
+    }
+  }
+}
+scanBuilt(path.join(root, "dist"));
 
 if (failed) process.exit(1);
 console.log("content checks passed");
