@@ -51,7 +51,7 @@ export const site = {
 
   nav: [
     { label: "Performances", href: "#performances" },
-    { label: "Bands", href: "#bands" },
+    { label: "Projects", href: "#bands" },
     { label: "Instagram", href: "#instagram" },
     { label: "Photography", href: "#photography" },
     { label: "Shop", href: "#shop" },
@@ -184,7 +184,7 @@ export const site = {
   },
 
   bands: {
-    title: "Bands & Studios",
+    title: "Projects",
     items: [
       {
         label: "Flotilla — Drummer",

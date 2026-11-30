@@ -22,7 +22,7 @@ function must(condition, message) {
 const exact = {
   tagline: "Drummer \u00b7 Musician \u00b7 Producer \u00b7 Teacher",
   cta: "Contact Me / Let\u2019s Make Art",
-  bandsTitle: "Bands & Studios",
+  bandsTitle: "Projects",
   handle: "@mikeysantacruz",
   instagram: "https://www.instagram.com/mikeysantacruz/",
   message: "https://ig.me/m/mikeysantacruz",
@@ -44,6 +44,8 @@ must(site.tagline === exact.tagline, "tagline drifted from the requested wording
 must(site.contact.label === exact.cta, "contact label drifted from the requested wording");
 must(site.lessons.reason === "Private lessons", "lessons reason drifted");
 must(site.bands.title === exact.bandsTitle, "bands title drifted");
+must(text.includes("Projects"), "Projects heading missing from the page");
+must(!html.includes("Bands &amp; Studios") && !html.includes("Bands & Studios"), "Bands & Studios is still on the page");
 must(site.instagram.handle === exact.handle, "Instagram handle drifted");
 must(site.instagram.url === exact.instagram, "Instagram URL drifted");
 must(site.instagram.messageUrl === exact.message, "Instagram message URL drifted");
